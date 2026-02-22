@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>العبور الصبغي | الطور الاستوائي الأول</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Tajawal', system-ui, sans-serif;
+      background: #ffffff;
+      color: #1e3a5f;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e6f2ff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8ee6bb;
+      border-radius: 20px;
+    }
+
+    section {
+      min-height: 100vh;
+      width: 100%;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3rem 1rem;
+      background: #ffffff;
+      border-bottom: 1px solid #d4e9ff;
+    }
+
+    .content {
+      position: relative;
+      z-index: 15;
+      max-width: 1300px;
+      width: 100%;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    /* ===== صبغيات عمودية (للموقع خارج الخلية) ===== */
+    .chromosome-vertical {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 4px;
+      filter: drop-shadow(0 6px 14px rgba(148, 198, 242, 0.3));
+      transition: all 0.3s ease;
+    }
+
+    .chromosome-vertical:hover {
+      filter: drop-shadow(0 10px 20px rgba(142, 230, 187, 0.5));
+      transform: scale(1.02);
+    }
+
+    .top-arms {
+      display: flex;
+      gap: 6px;
+      margin-bottom: -4px;
+    }
+    .arm-left, .arm-right {
+      width: 32px;
+      height: 70px;
+      background: #94c6f2;
+      border-radius: 90% 0% 60% 40% / 80% 20% 60% 40%;
+      transform: rotate(-10deg);
+    }
+    .arm-right {
+      background: #8ee6bb;
+      transform: rotate(10deg) scaleX(-1);
+    }
+
+    .centromere-vertical {
+      width: 28px;
+      height: 18px;
+      background: #ffffff;
+      border-radius: 30% 30% 20% 20%;
+      margin: -4px 0;
+      z-index: 5;
+      box-shadow: inset 0 0 0 2px #c6e2ff, 0 3px 10px #a2ddbb;
+      border: 1px solid #b0dcff;
+    }
+
+    .bottom-arms {
+      display: flex;
+      gap: 6px;
+      margin-top: -4px;
+    }
+    .arm-bottom-left, .arm-bottom-right {
+      width: 32px;
+      height: 70px;
+      background: #94c6f2;
+      border-radius: 40% 60% 0% 100% / 40% 60% 20% 80%;
+      transform: rotate(10deg);
+    }
+    .arm-bottom-right {
+      background: #8ee6bb;
+      transform: rotate(-10deg) scaleX(-1);
+    }
+
+    .chromosome-vertical.alt .arm-left,
+    .chromosome-vertical.alt .arm-bottom-left {
+      background: #8ee6bb;
+    }
+    .chromosome-vertical.alt .arm-right,
+    .chromosome-vertical.alt .arm-bottom-right {
+      background: #94c6f2;
+    }
+
+    /* ===== صبغيات الطور الاستوائي (كروماتيدان متوازيان) ===== */
+    .chromosome-equatorial {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      filter: drop-shadow(0 4px 12px rgba(148, 198, 242, 0.4));
+    }
+
+    /* الكروماتيدات المتوازية */
+    .chromatid {
+      width: 14px;
+      height: 60px;
+      background: #94c6f2;
+      border-radius: 30% 30% 30% 30%;
+      transform: skewX(-2deg);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .chromatid.green {
+      background: #8ee6bb;
+    }
+
+    /* السنترومير (منطقة الارتباط) */
+    .centromere-equatorial {
+      width: 12px;
+      height: 22px;
+      background: #ffffff;
+      border-radius: 20% 20% 20% 20%;
+      box-shadow: inset 0 0 0 2px #c6e2ff, 0 2px 8px #a2ddbb;
+      border: 1px solid #b0dcff;
+      margin: 0 2px;
+      z-index: 6;
+    }
+
+    /* صبغي كامل (زوج كروماتيدات مع سنترومير) */
+    .chromosome-pair-equatorial {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    /* نسخة بديلة */
+    .chromosome-equatorial.alt .chromatid {
+      background: #8ee6bb;
+    }
+    .chromosome-equatorial.alt .chromatid.green {
+      background: #94c6f2;
+    }
+
+    /* ===== الخلية الحيوانية ===== */
+    .cell-container {
+      position: relative;
+      width: min(750px, 95%);
+      height: min(550px, 60vh);
+      margin: 1rem auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* غشاء الخلية غير المنتظم */
+    .cell-membrane {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 4px solid #aaccf0;
+      border-radius: 55% 45% 60% 40% / 40% 55% 45% 60%;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 6px #f0f8ff, inset 0 0 30px #cce6ff;
+      z-index: 2;
+      pointer-events: none;
+      animation: membranePulse 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes membranePulse {
+      0% { border-radius: 55% 45% 60% 40% / 40% 55% 45% 60%; border-color: #94c6f2; }
+      50% { border-radius: 50% 50% 55% 45% / 45% 50% 50% 55%; border-color: #8ee6bb; }
+      100% { border-radius: 45% 55% 40% 60% / 55% 40% 60% 45%; border-color: #94c6f2; }
+    }
+
+    /* اللوحة الاستوائية العمودية */
+    .equatorial-plate-vertical {
+      position: absolute;
+      width: 3px;
+      height: 70%;
+      background: rgba(142, 230, 187, 0.5);
+      left: 50%;
+      top: 15%;
+      transform: translateX(-50%);
+      border-radius: 10px;
+      box-shadow: 0 0 25px #8ee6bb;
+      z-index: 4;
+      pointer-events: none;
+      animation: plateGlowVertical 3s infinite alternate;
+    }
+
+    @keyframes plateGlowVertical {
+      0% { opacity: 0.4; box-shadow: 0 0 15px #8ee6bb; }
+      100% { opacity: 0.8; box-shadow: 0 0 30px #94c6f2; }
+    }
+
+    /* حاوية الصبغيات - كل صبغيين متقابلان */
+    .chromosomes-paired {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: min(30px, 3vh);
+    }
+
+    /* زوج من الصبغيات المتقابلة */
+    .chromosome-pair-opposite {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: min(120px, 15vw);
+      width: 100%;
+    }
+
+    /* كل صبغي */
+    .chromosome-on-plate {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: chromosomeFloat 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes chromosomeFloat {
+      0% { transform: translateY(-3px); }
+      100% { transform: translateY(3px); }
+    }
+
+    /* ===== قسم تعريف الاختلاط بين صبغي ===== */
+    .crossing-section {
+      margin: 2rem 0;
+      padding: 1rem;
+    }
+
+    .crossing-title {
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: #1f4970;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .crossing-title i {
+      color: #8ee6bb;
+      margin-left: 10px;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+    }
+
+    .crossing-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #94c6f2, #8ee6bb);
+    }
+
+    .crossing-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .crossing-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #94c6f2;
+      border-radius: 40px;
+      padding: 1.5rem;
+      width: min(280px, 100%);
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 30px -15px #8ee6bb;
+    }
+
+    .crossing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 40px -15px #8ee6bb;
+      border-color: #8ee6bb;
+    }
+
+    .crossing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #94c6f2, #8ee6bb);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-icon i {
+      background: #f0f8ff;
+      padding: 12px;
+      border-radius: 50%;
+      box-shadow: 0 5px 15px #d5eeff;
+    }
+
+    .crossing-card h3 {
+      font-size: 1.8rem;
+      color: #1f4970;
+      margin-bottom: 0.8rem;
+      font-weight: 500;
+    }
+
+    .crossing-card p {
+      font-size: 1rem;
+      color: #3e6182;
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    /* ===== قسم الأنماط الناتجة ===== */
+    .patterns-section {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50px;
+      border: 2px solid #94c6f2;
+      box-shadow: 0 20px 40px -15px #8ee6bb;
+    }
+
+    .patterns-title {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: #1f4970;
+      margin-bottom: 1.5rem;
+    }
+
+    .patterns-title i {
+      color: #8ee6bb;
+      margin-left: 8px;
+    }
+
+    .patterns-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pattern-card {
+      background: white;
+      border: 2px solid #94c6f2;
+      border-radius: 35px;
+      padding: 1.2rem;
+      width: min(200px, 100%);
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pattern-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -10px #8ee6bb;
+      border-color: #8ee6bb;
+    }
+
+    .pattern-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #94c6f2, #8ee6bb);
+    }
+
+    .pattern-icon {
+      font-size: 2rem;
+      color: #94c6f2;
+      margin-bottom: 0.5rem;
+    }
+
+    .pattern-type {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #1f4970;
+      margin-bottom: 0.3rem;
+    }
+
+    .pattern-desc {
+      font-size: 1rem;
+      color: #5f7a9a;
+      margin-bottom: 0.5rem;
+    }
+
+    .pattern-percent {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #8ee6bb;
+      margin: 0.3rem 0;
+    }
+
+    .pattern-percent small {
+      font-size: 0.9rem;
+      color: #94c6f2;
+    }
+
+    .pattern-origin {
+      font-size: 0.9rem;
+      color: #94c6f2;
+      background: #f0f8ff;
+      padding: 0.2rem 0.6rem;
+      border-radius: 25px;
+      display: inline-block;
+    }
+
+    .pattern-origin.parental {
+      background: #e6f2ff;
+      color: #1f4970;
+    }
+
+    .pattern-origin.recombinant {
+      background: #e0ffe8;
+      color: #1f7a4d;
+    }
+
+    /* عناوين */
+    h2 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 400;
+      color: #1f4970;
+      margin-bottom: 1rem;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s, transform 0.9s;
+      position: relative;
+      display: inline-block;
+    }
+    
+    h2 i {
+      color: #8ee6bb;
+      margin-left: 10px;
+      font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+      animation: iconSpin 6s infinite linear;
+    }
+
+    @keyframes iconSpin {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(10deg); }
+      75% { transform: rotate(-10deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    h2.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #94c6f2, #8ee6bb);
+      transition: width 0.8s ease;
+    }
+
+    h2.visible::after {
+      width: 100%;
+    }
+
+    /* بطاقات */
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .info-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #94c6f2;
+      border-radius: 35px;
+      padding: 1.5rem;
+      width: min(250px, 100%);
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      transition: opacity 0.7s, transform 0.7s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(142, 230, 187, 0.1), transparent);
+      transform: rotate(45deg);
+      animation: cardShine 4s infinite linear;
+    }
+
+    .info-card:hover {
+      box-shadow: 0 20px 40px -15px #8ee6bb;
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    .info-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    
+    .info-card i {
+      font-size: 2.2rem;
+      color: #8ee6bb;
+      margin-bottom: 0.8rem;
+      animation: iconFloat 3s infinite alternate;
+    }
+
+    @keyframes iconFloat {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    .info-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .info-card p {
+      font-size: 1rem;
+    }
+
+    /* قسم العلماء */
+    .scientists-section {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .scientist-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #94c6f2;
+      border-radius: 45px;
+      padding: 1.5rem;
+      width: min(260px, 100%);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s, transform 0.8s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scientist-card:hover {
+      box-shadow: 0 25px 45px -20px #8ee6bb;
+      transform: translateY(-8px) scale(1.02);
+      border-color: #8ee6bb;
+    }
+
+    .scientist-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scientist-card .avatar {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #94c6f2, #8ee6bb);
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: white;
+      animation: avatarPulse 3s infinite alternate;
+    }
+
+    @keyframes avatarPulse {
+      0% { box-shadow: 0 0 0 0 rgba(142, 230, 187, 0.4); }
+      100% { box-shadow: 0 0 0 15px rgba(142, 230, 187, 0); }
+    }
+
+    .scientist-card h3 {
+      font-size: 1.6rem;
+      color: #1f4970;
+      margin-bottom: 0.5rem;
+    }
+
+    .scientist-card p {
+      color: #5f7a9a;
+      font-size: 1rem;
+    }
+
+    /* خاتمة */
+    .final-message {
+      font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+      color: #1f4970;
+      background: #f4fbff;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      border: 1px solid #8ee6bb;
+      display: inline-block;
+      animation: messageGlow 3s infinite alternate;
+      max-width: 90%;
+    }
+
+    @keyframes messageGlow {
+      0% { box-shadow: 0 0 20px rgba(148, 198, 242, 0.3); }
+      100% { box-shadow: 0 0 40px rgba(142, 230, 187, 0.5); }
+    }
+
+    footer {
+      background: #edf7ff;
+      color: #456f9c;
+      padding: 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* تحسينات للشاشات الصغيرة */
+    @media (max-width: 768px) {
+      section {
+        padding: 2rem 0.5rem;
+      }
+      
+      .chromosome-pair-opposite {
+        gap: min(60px, 10vw);
+      }
+      
+      .chromatid {
+        width: 12px;
+        height: 50px;
+      }
+      
+      .centromere-equatorial {
+        width: 10px;
+        height: 18px;
+      }
+      
+      .crossing-card {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .patterns-grid {
+        gap: 1rem;
+      }
+      
+      .pattern-card {
+        width: 100%;
+        max-width: 180px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .chromosome-pair-opposite {
+        gap: 30px;
+      }
+      
+      .chromatid {
+        width: 10px;
+        height: 40px;
+      }
+      
+      .centromere-equatorial {
+        width: 8px;
+        height: 14px;
+      }
+      
+      .cell-container {
+        height: 400px;
+      }
+      
+      .crossing-card p {
+        font-size: 0.9rem;
+      }
+      
+      .pattern-card {
+        max-width: 150px;
+        padding: 1rem;
+      }
+      
+      .pattern-type {
+        font-size: 1.2rem;
+      }
+      
+      .pattern-percent {
+        font-size: 1.4rem;
+      }
+      
+      .scientist-card {
+        padding: 1.2rem;
+      }
+      
+      .scientist-card .avatar {
+        width: 70px;
+        height: 70px;
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ① شاشة البداية (صبغيات عمودية) -->
+<section id="start">
+  <div class="content">
+    <div style="font-size: clamp(2rem, 7vw, 4.8rem); color: #1f4970; animation: titleAppear 1.5s ease;">
+      <i class="fas fa-dna" style="color:#8ee6bb; margin-left:10px;"></i> كيف يحدث الاختلاط بين الصبغي؟
+    </div>
+    <div style="font-size: clamp(1.2rem, 4vw, 1.8rem); color:#5f8bb3; border-right:4px solid #94c6f2; padding-right:1rem; margin:1rem auto; width:fit-content; animation: subtitleAppear 1.8s ease;">
+      التوزيع العشوائي للازواج الصبغية المتماثلة 
+    </div>
+    <!-- صبغيات عمودية -->
+    <div style="display:flex; justify-content:center; gap:15px; margin-top:1.5rem; animation: chromosomesAppear 2s ease; flex-wrap:wrap;">
+      <div class="chromosome-vertical" style="animation: float 3s infinite alternate;">
+        <div class="top-arms"><div class="arm-left"></div><div class="arm-right"></div></div>
+        <div class="centromere-vertical"></div>
+        <div class="bottom-arms"><div class="arm-bottom-left"></div><div class="arm-bottom-right"></div></div>
+      </div>
+      <div class="chromosome-vertical alt" style="animation: float 3s infinite alternate-reverse;">
+        <div class="top-arms"><div class="arm-left"></div><div class="arm-right"></div></div>
+        <div class="centromere-vertical"></div>
+        <div class="bottom-arms"><div class="arm-bottom-left"></div><div class="arm-bottom-right"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes titleAppear {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes subtitleAppear {
+      0% { opacity: 0; transform: translateX(30px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes chromosomesAppear {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes float {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-15px); }
+    }
+  </style>
+</section>
+
+<!-- ② قسم الاختلاط بين صبغي -->
+<section id="crossing-over">
+  <div class="content">
+    <div class="crossing-section">
+      <h2 class="crossing-title visible" style="opacity:1; transform:translateY(0);">
+        <i class="fas fa-code-branch"></i> الاختلاط بين صبغي
+      </h2>
+      
+      <div class="crossing-grid">
+        <!-- بطاقة تعريفه -->
+        <div class="crossing-card">
+          <div class="card-icon"><i class="fas fa-microscope"></i></div>
+          <h3>تعريفه</h3>
+          <p>🔬 الاختلاط بين صبغي هو آلية وراثية تحدث أثناء الانقسام المنصف، تتمثل في التوزّع العشوائي للصبغيات المتماثلة داخل الخلية. ينتج عنه تنوّع في تراكيب الأمشاج من حيث نوع الصبغيات التي تحملها. يُعد هذا الاختلاط أحد الأسباب الأساسية لاختلاف الصفات الوراثية بين الأفراد.</p>
+        </div>
+        
+        <!-- بطاقة آلية -->
+        <div class="crossing-card">
+          <div class="card-icon"><i class="fas fa-cogs"></i></div>
+          <h3>آليته</h3>
+          <p>⚙️ تحدث آلية الاختلاط بين صبغي خلال الطور الاستوائي الأول من الانقسام المنصف، حيث تصطف الصبغيات المتماثلة بشكل عشوائي. عند انفصالها في الطور الانفصالي الأول، تتجه الصبغيات نحو الأقطاب دون نظام ثابت. هذا التوزّع العشوائي يؤدي إلى تشكّل أمشاج مختلفة وراثيًا.</p>
+        </div>
+        
+        <!-- بطاقة نتائجه -->
+        <div class="crossing-card">
+          <div class="card-icon"><i class="fas fa-flask"></i></div>
+          <h3>نتائجه</h3>
+          <p>🧪 ينتج عن الاختلاط بين صبغي تكوّن أمشاج تحمل تركيبات صبغية متنوعة. يؤدي ذلك إلى ظهور اختلافات وراثية بين الأفراد الناتجين عن التكاثر الجنسي. كما يفسّر تنوّع الصفات حتى بين أفراد ينتمون إلى نفس الأبوين.</p>
+        </div>
+        
+        <!-- بطاقة أهميته -->
+        <div class="crossing-card">
+          <div class="card-icon"><i class="fas fa-globe-asia"></i></div>
+          <h3>أهميته</h3>
+          <p>🌍 يساهم الاختلاط بين صبغي في تحقيق التنوع الوراثي داخل النوع الواحد. يُعد هذا التنوع ضروريًا للتكيّف مع التغيرات البيئية وضمان بقاء الأنواع. كما يشكّل الأساس الوراثي الذي تقوم عليه قوانين الوراثة الكلاسيكية.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ القسم الرئيسي: آلية حدوث الاختلاط في الطور الاستوائي الأول -->
+<section id="mechanism">
+  <div class="content">
+    <h2 id="mechTitle"><i class="fas fa-microscope"></i> آلية حدوث الاختلاط بين الصبغي</h2>
+    <p style="font-size:clamp(1rem, 3.5vw, 1.3rem); color:#3e6182; margin-bottom:1rem;">الطور الاستوائي الأول • صفائح استوائية عمودية</p>
+    
+    <!-- الخلية الحيوانية - خط استوائي عمودي مع صبغيات متقابلة -->
+    <div class="cell-container">
+      <!-- غشاء الخلية غير المنتظم -->
+      <div class="cell-membrane"></div>
+      
+      <!-- اللوحة الاستوائية العمودية -->
+      <div class="equatorial-plate-vertical"></div>
+      
+      <!-- الصبغيات متقابلة (كل صبغيين متقابلين) -->
+      <div class="chromosomes-paired">
+        <!-- الزوج الأول من الصبغيات المتقابلة -->
+        <div class="chromosome-pair-opposite">
+          <div class="chromosome-on-plate" id="chr1">
+            <div class="chromosome-equatorial">
+              <div class="chromosome-pair-equatorial">
+                <div class="chromatid"></div>
+                <div class="centromere-equatorial"></div>
+                <div class="chromatid green"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chromosome-on-plate" id="chr2">
+            <div class="chromosome-equatorial alt">
+              <div class="chromosome-pair-equatorial">
+                <div class="chromatid"></div>
+                <div class="centromere-equatorial"></div>
+                <div class="chromatid green"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- الزوج الثاني من الصبغيات المتقابلة -->
+        <div class="chromosome-pair-opposite">
+          <div class="chromosome-on-plate" id="chr3">
+            <div class="chromosome-equatorial">
+              <div class="chromosome-pair-equatorial">
+                <div class="chromatid"></div>
+                <div class="centromere-equatorial"></div>
+                <div class="chromatid green"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="chromosome-on-plate" id="chr4">
+            <div class="chromosome-equatorial alt">
+              <div class="chromosome-pair-equatorial">
+                <div class="chromatid"></div>
+                <div class="centromere-equatorial"></div>
+                <div class="chromatid green"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- بطاقات تفسيرية -->
+    <div class="cards-grid">
+      <div class="info-card" id="card1">
+        <i class="fas fa-random"></i>
+        <h3>توزع عشوائي</h3>
+        <p>تصطف الصبغيات المتماثلة عشوائياً على اللوحة الاستوائية.</p>
+      </div>
+      <div class="info-card" id="card2">
+        <i class="fas fa-puzzle-piece"></i>
+        <h3>انفصال الصبغيات المتماثلة</h3>
+        <p>يحدث هذا في المرحلة الانفصالية الاولى ممايؤدي الى تنوع الامشاج</p>
+      </div>
+      <div class="info-card" id="card3">
+        <i class="fas fa-dharmachakra"></i>
+        <h3>تنوع بيولوجي</h3>
+        <p>الالتقاء العشوائي للامشاج في الالقاح التراجعي يؤدي الى تنوع وراثي كبير </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ الأنماط الناتجة -->
+<section id="patterns">
+  <div class="content">
+    <div class="patterns-section">
+      <h2 class="patterns-title visible" style="opacity:1; transform:translateY(0);">
+        <i class="fas fa-chart-pie"></i> الأنماط الناتجة عن الاختلاط الصبغي
+      </h2>
+      
+      <div class="patterns-grid">
+        <!-- النمط الأول: أبوي 1 -->
+        <div class="pattern-card">
+          <div class="pattern-icon"><i class="fas fa-dna"></i></div>
+          <div class="pattern-type">نمط أبوي 1</div>
+          <div class="pattern-desc">تركيب وراثي أبوي</div>
+          <div class="pattern-percent">25<span style="font-size:1rem;">%</span></div>
+          <div class="pattern-origin parental">نسبة متساوية</div>
+        </div>
+        
+        <!-- النمط الثاني: أبوي 2 -->
+        <div class="pattern-card">
+          <div class="pattern-icon"><i class="fas fa-dna"></i></div>
+          <div class="pattern-type">نمط أبوي 2</div>
+          <div class="pattern-desc">تركيب وراثي أبوي</div>
+          <div class="pattern-percent">25<span style="font-size:1rem;">%</span></div>
+          <div class="pattern-origin parental">نسبة متساوية</div>
+        </div>
+        
+        <!-- النمط الثالث: جديد 1 (مؤتلف) -->
+        <div class="pattern-card">
+          <div class="pattern-icon"><i class="fas fa-code-branch"></i></div>
+          <div class="pattern-type">نمط جديد 1</div>
+          <div class="pattern-desc">تركيب جديد (معاد التركيب)</div>
+          <div class="pattern-percent">25<span style="font-size:1rem;">%</span></div>
+          <div class="pattern-origin recombinant">نسبة متساوية</div>
+        </div>
+        
+        <!-- النمط الرابع: جديد 2 (مؤتلف) -->
+        <div class="pattern-card">
+          <div class="pattern-icon"><i class="fas fa-code-branch"></i></div>
+          <div class="pattern-type">نمط جديد 2</div>
+          <div class="pattern-desc">تركيب جديد (معاد التركيب)</div>
+          <div class="pattern-percent">25<span style="font-size:1rem;">%</span></div>
+          <div class="pattern-origin recombinant">نسبة متساوية</div>
+        </div>
+      </div>
+      
+      <div style="margin-top:1.5rem; padding:0.8rem 1.5rem; background:#f0f8ff; border-radius:50px; display:inline-block;">
+        <p style="font-size:clamp(1rem, 3vw, 1.3rem); color:#1f4970;">
+          <i class="fas fa-equals" style="color:#8ee6bb;"></i> 
+          مجموع الأنماط: 4 أنماط • 2 أبوية + 2 جديدة • 25% لكل نمط
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ أهمية التنوع -->
+<section id="importance">
+  <div class="content">
+    <h2 id="impTitle"><i class="fas fa-seedling"></i> لماذا هذا الاختلاط مهم؟</h2>
+    <div class="cards-grid">
+      <div class="info-card" id="imp1"><i class="fas fa-dna"></i><p>تنوع وراثي لا محدود</p></div>
+      <div class="info-card" id="imp2"><i class="fas fa-users"></i><p>اختلاف الصفات بين الأفراد</p></div>
+      <div class="info-card" id="imp3"><i class="fas fa-chart-line"></i><p>يفسر قوانين مندل</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ ركن العلماء (مندل ومورغان) -->
+<section id="scientists">
+  <div class="content">
+    <h2 id="sciTitle"><i class="fas fa-flask"></i> رواد الوراثة</h2>
+    
+    <div class="scientists-section">
+      <div class="scientist-card" id="mendel">
+        <div class="avatar"><i class="fas fa-seedling"></i></div>
+        <h3>جريجور مندل</h3>
+        <p>قوانين الوراثة الأساسية والتوزيع المستقل للصفات</p>
+        <p style="margin-top:0.5rem; font-size:0.85rem; color:#8ee6bb;">1822 - 1884</p>
+      </div>
+      
+      <div class="scientist-card" id="morgan">
+        <div class="avatar"><i class="fas fa-dragon"></i></div>
+        <h3>توماس مورغان</h3>
+        <p>نظرية الكروموسومات والعبور الوراثي في ذبابة الفاكهة</p>
+        <p style="margin-top:0.5rem; font-size:0.85rem; color:#8ee6bb;">1866 - 1945</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ خاتمة -->
+<section id="outro">
+  <div class="content">
+    <div class="final-message">
+      <i class="fas fa-infinity" style="color:#94c6f2; margin-left:8px;"></i> تفاصيل مجهرية تصنع اختلافات كبرى بين الأفراد.
+    </div>
+    
+    <!-- صبغيات عمودية ختامية -->
+    <div style="display:flex; justify-content:center; gap:15px; margin-top:2rem; opacity:0.7; flex-wrap:wrap;">
+      <div class="chromosome-vertical" style="animation: float 4s infinite alternate;">
+        <div class="top-arms"><div class="arm-left"></div><div class="arm-right"></div></div>
+        <div class="centromere-vertical"></div>
+        <div class="bottom-arms"><div class="arm-bottom-left"></div><div class="arm-bottom-right"></div></div>
+      </div>
+      <div class="chromosome-vertical alt" style="animation: float 4s infinite alternate-reverse;">
+        <div class="top-arms"><div class="arm-left"></div><div class="arm-right"></div></div>
+        <div class="centromere-vertical"></div>
+        <div class="bottom-arms"><div class="arm-bottom-left"></div><div class="arm-bottom-right"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>مشروع حول الاختلاط بين صبغي  <br> -Samiha.Bouhalas-</footer>
+
+<script>
+  (function() {
+    // عناصر الظهور بالتمرير
+    const animatedEls = [
+      ...document.querySelectorAll('h2, .info-card, .scientist-card')
+    ];
+
+    function isInView(el, offset = 150) {
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      return rect.top < (window.innerHeight - offset) && rect.bottom > offset;
+    }
+
+    function handleScroll() {
+      animatedEls.forEach(el => {
+        if (isInView(el, 130)) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    // حركة الصبغيات داخل الخلية
+    const chromosomeElements = ['chr1', 'chr2', 'chr3', 'chr4'].map(id => document.getElementById(id));
+    
+    if (chromosomeElements.every(chr => chr)) {
+      let time = 0;
+      function animateChromosomes() {
+        time += 0.02;
+        chromosomeElements.forEach((chr, index) => {
+          const moveY = Math.sin(time + index * 0.8) * 2;
+          chr.style.transform = `translateY(${moveY}px)`;
+        });
+        requestAnimationFrame(animateChromosomes);
+      }
+      animateChromosomes();
+    }
+
+    window.addEventListener('load', handleScroll);
+    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll);
+    handleScroll();
+  })();
+</script>
+
+<style>
+  h2.visible, .info-card.visible, .scientist-card.visible {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+  }
+  
+  #card1 { transition-delay: 0.1s; }
+  #card2 { transition-delay: 0.2s; }
+  #card3 { transition-delay: 0.3s; }
+  #imp1 { transition-delay: 0.1s; }
+  #imp2 { transition-delay: 0.2s; }
+  #imp3 { transition-delay: 0.3s; }
+  #mendel { transition-delay: 0.1s; }
+  #morgan { transition-delay: 0.2s; }
+</style>
+
+</body>
+</html>
